@@ -53,10 +53,16 @@ FILEH file_open(const OEMCHAR *path) {
 	codecnv_utf8toucs2(wpath, MAX_PATH, path, -1);
   hRes = _wfopen(wpath, L"rb+");
 #elif defined(__LIBRETRO__)
-  if(log_cb) {
-    log_cb(RETRO_LOG_INFO, "Open file (RW) %s.\n", path);
+  if (log_cb) {
+    log_cb(RETRO_LOG_INFO, "Open file (RW) '%s'.\n",
+           path ? path : "(null)");
   }
+
+  if (!path || !path[0])
+    return NULL;
+
   hRes = filestream_open(path, RETRO_VFS_FILE_ACCESS_READ_WRITE | RETRO_VFS_FILE_ACCESS_UPDATE_EXISTING, RETRO_VFS_FILE_ACCESS_HINT_NONE);
+
   if(!hRes && log_cb) {
     log_cb(RETRO_LOG_WARN, "Couldn't open file (RW) %s.\n", path);
   }
@@ -75,10 +81,16 @@ FILEH file_open_rb(const OEMCHAR *path) {
 	codecnv_utf8toucs2(wpath, MAX_PATH, path, -1);
   hRes = _wfopen(wpath, L"rb");
 #elif defined(__LIBRETRO__)
-  if(log_cb) {
-    log_cb(RETRO_LOG_INFO, "Open file (RO) %s.\n", path);
+  if (log_cb) {
+    log_cb(RETRO_LOG_INFO, "Open file (RO) '%s'.\n",
+           path ? path : "(null)");
   }
+
+  if (!path || !path[0])
+    return NULL;
+
   hRes = filestream_open(path, RETRO_VFS_FILE_ACCESS_READ, RETRO_VFS_FILE_ACCESS_HINT_NONE);
+
   if(!hRes && log_cb) {
     log_cb(RETRO_LOG_WARN, "Couldn't open file (RO) %s.\n", path);
   }
